@@ -1,0 +1,14 @@
+vn.trongthanh.quanlytiendien:xml/network_security_config = 0x7f050000
+vn.trongthanh.quanlytiendien:style/Theme.QuanLyTienDien = 0x7f040000
+vn.trongthanh.quanlytiendien:string/biometric_enable_title = 0x7f030006
+vn.trongthanh.quanlytiendien:string/biometric_login_title = 0x7f030008
+vn.trongthanh.quanlytiendien:string/biometric_unavailable = 0x7f030009
+vn.trongthanh.quanlytiendien:string/biometric_login_subtitle = 0x7f030007
+vn.trongthanh.quanlytiendien:string/biometric_enable_subtitle = 0x7f030005
+vn.trongthanh.quanlytiendien:string/biometric_credentials_invalidated = 0x7f030003
+vn.trongthanh.quanlytiendien:string/biometric_credentials_missing = 0x7f030004
+vn.trongthanh.quanlytiendien:string/app_name = 0x7f030000
+vn.trongthanh.quanlytiendien:string/biometric_cancel = 0x7f030002
+vn.trongthanh.quanlytiendien:string/biometric_auth_failed = 0x7f030001
+vn.trongthanh.quanlytiendien:raw/quanlytiendien_dev_ca = 0x7f020000
+vn.trongthanh.quanlytiendien:drawable/evn_logo = 0x7f010000

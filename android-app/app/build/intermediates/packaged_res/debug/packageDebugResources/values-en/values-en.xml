@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Electricity Billing</string>
+    <string name="biometric_auth_failed">Fingerprint authentication failed.</string>
+    <string name="biometric_cancel">Cancel</string>
+    <string name="biometric_credentials_invalidated">Fingerprint enrollment changed. Enable fingerprint sign-in again.</string>
+    <string name="biometric_credentials_missing">No fingerprint login is saved. Enable it again.</string>
+    <string name="biometric_enable_subtitle">Confirm your fingerprint to encrypt the saved login on this device</string>
+    <string name="biometric_enable_title">Enable fingerprint sign-in</string>
+    <string name="biometric_login_subtitle">Authenticate to unlock your encrypted login</string>
+    <string name="biometric_login_title">Sign in with fingerprint</string>
+    <string name="biometric_unavailable">Fingerprint is unavailable on this device.</string>
+</resources>

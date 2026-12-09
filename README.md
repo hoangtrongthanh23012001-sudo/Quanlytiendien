@@ -73,6 +73,15 @@ php scripts/init_blockchain_from_history.php --force
 
 ## 🎯 TÍNH NĂNG CHÍNH
 
+### 📱 Ứng dụng Android
+- ✅ Project Android Studio độc lập tại [android-app](android-app)
+- ✅ Android WebView hiển thị website responsive và giữ phiên đăng nhập PHP
+- ✅ Khách hàng và admin dùng các trang, biểu mẫu và chức năng theo quyền tài khoản
+- ✅ Hỗ trợ điều hướng web, tải tệp và quyền camera trên Android
+- ✅ Có thể chạy trên Android Emulator hoặc điện thoại thật qua mạng LAN
+
+Xem hướng dẫn chạy chi tiết tại [android-app/README.md](android-app/README.md).
+
 ### 👥 Khách Hàng
 - ✅ **Đăng nhập** - Dùng mã KH hoặc số điện thoại
 - ✅ **Tra cứu hóa đơn** - Xem chi tiết kỳ cước

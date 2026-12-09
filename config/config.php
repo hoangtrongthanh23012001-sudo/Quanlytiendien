@@ -1,10 +1,37 @@
 <?php
 
+$envFile = __DIR__ . '/../.env';
+if (is_file($envFile)) {
+    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines !== false) {
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if ($trimmed === '' || strpos($trimmed, '#') === 0) {
+                continue;
+            }
+
+            $parts = explode('=', $trimmed, 2);
+            if (count($parts) !== 2) {
+                continue;
+            }
+
+            $key = trim($parts[0]);
+            $value = trim($parts[1]);
+            if ($key !== '' && getenv($key) === false) {
+                putenv($key . '=' . $value);
+            }
+        }
+    }
+}
+
 $host = getenv('DB_HOST') ?: getenv('MYSQLHOST') ?: getenv('MYSQL_HOST') ?: '127.0.0.1';
+if (strtolower((string) $host) === 'localhost') {
+    $host = '127.0.0.1';
+}
 $user = getenv('DB_USER') ?: getenv('MYSQLUSER') ?: 'root';
 $password = getenv('DB_PASSWORD') ?: getenv('MYSQLPASSWORD') ?: '';
 $database = getenv('DB_NAME') ?: getenv('MYSQLDATABASE') ?: 'qltiendien';
-$port = (int) (getenv('DB_PORT') ?: getenv('MYSQLPORT') ?: 3306);
+$port = (int) (getenv('DB_PORT') ?: getenv('MYSQLPORT') ?: 3307);
 
 $connectTimeout = (int) (getenv('DB_CONNECT_TIMEOUT') ?: 3);
 $readTimeout = (int) (getenv('DB_READ_TIMEOUT') ?: 8);

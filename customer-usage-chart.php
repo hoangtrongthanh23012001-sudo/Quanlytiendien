@@ -610,6 +610,6 @@ $yearsJson = json_encode(array_values($years));
       updateYear(initialYear);
     });
   </script>
-  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n.js?v=20261001-9"></script>
 </body>
 </html>

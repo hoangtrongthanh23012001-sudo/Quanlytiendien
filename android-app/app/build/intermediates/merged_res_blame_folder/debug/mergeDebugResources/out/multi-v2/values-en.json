@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "vn.trongthanh.quanlytiendien.app-mergeDebugResources-2:/values-en/values-en.xml",
+            "map": [
+                {
+                    "source": "C:\\xampp\\htdocs\\quanlytiendien\\android-app\\app\\src\\main\\res\\values-en\\strings.xml",
+                    "from": {
+                        "startLines": "2,10,7,11,9,4,3,6,5,8",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,734,483,819,628,190,112,386,311,535",
+                        "endColumns": "56,84,51,127,105,120,77,96,74,92",
+                        "endOffsets": "107,814,530,942,729,306,185,478,381,623"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,112,197,249,377,483,604,682,779,854",
+                        "endColumns": "56,84,51,127,105,120,77,96,74,92",
+                        "endOffsets": "107,192,244,372,478,599,677,774,849,942"
+                    }
+                }
+            ]
+        }
+    ]
+}

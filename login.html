@@ -5,15 +5,35 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Đăng nhập - Quản Lý Tiền Điện</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#173f8b">
+  <script src="assets/js/pwa.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <style>
-    .face-login { margin-top:16px; padding-top:16px; border-top:1px solid #e5e7eb; }
-    .face-login > .btn { width:100%; background:#10346c; color:#fff; margin-top:0; }
-    .face-login video { width:100%; max-height:260px; object-fit:cover; background:#0f172a; border-radius:12px; display:block; margin:12px 0; }
-    .face-login-status { min-height:22px; font-size:14px; font-weight:700; }
+    .face-login,
+    .biometric-login { margin-top:16px; padding-top:16px; border-top:1px solid #e5e7eb; }
+    .face-login > .btn { width:100%; margin-top:0; border:1px solid #a7ded6; background:#eaf7f4; color:#0f766e; box-shadow:none; }
+    .face-login-viewfinder { position:relative; width:min(100%, 320px); aspect-ratio:4/5; margin:14px auto; overflow:hidden; border:1px solid rgba(127, 230, 215, .46); border-radius:48% 48% 45% 45% / 39% 39% 48% 48%; background:radial-gradient(ellipse at 50% 38%, #203d50, #071522 72%); box-shadow:0 18px 42px rgba(8, 30, 47, .2), inset 0 0 32px rgba(75, 224, 203, .08); }
+    .face-login-viewfinder video { position:absolute; inset:0; width:100%; height:100%; margin:0; object-fit:cover; background:#071522; transform:scaleX(-1); }
+    .face-login-viewfinder::after { position:absolute; inset:0; border-radius:inherit; background:linear-gradient(180deg, rgba(3, 18, 30, .08), transparent 35%, transparent 68%, rgba(3, 18, 30, .22)); content:''; pointer-events:none; }
+    .face-login-target { position:absolute; z-index:1; inset:8% 14% 9%; border:1px solid rgba(182, 255, 239, .76); border-radius:50% 50% 48% 48% / 42% 42% 52% 52%; box-shadow:0 0 0 999px rgba(3, 18, 30, .1), 0 0 26px rgba(87, 244, 214, .16); pointer-events:none; }
+    .face-login-target::before,
+    .face-login-target::after { position:absolute; right:14%; left:14%; height:1px; background:rgba(174, 255, 239, .24); content:''; }
+    .face-login-target::before { top:34%; }
+    .face-login-target::after { top:67%; }
+    .face-login-scanline { position:absolute; z-index:2; top:17%; right:18%; left:18%; height:2px; border-radius:2px; background:linear-gradient(90deg, transparent, #7cf5d7 18%, #d7fff2 50%, #7cf5d7 82%, transparent); box-shadow:0 0 14px rgba(87, 244, 214, .9); opacity:0; pointer-events:none; }
+    .face-login-viewfinder.is-live .face-login-scanline { opacity:1; animation:face-scan 2.6s ease-in-out infinite alternate; }
+    .face-login-viewfinder.is-live .face-login-target { border-color:#a9ffeb; box-shadow:0 0 0 999px rgba(3, 18, 30, .13), 0 0 30px rgba(87, 244, 214, .3); }
+    @keyframes face-scan { from { top:17%; } to { top:79%; } }
+    .face-login-hint { margin:0 0 8px; color:#587080; font-size:13px; text-align:center; }
+    .face-login-status,
+    .biometric-login-status { min-height:22px; margin:10px 0; font-size:14px; font-weight:700; }
+    .biometric-login > .btn { width:100%; border:1px solid #d1e5e2; background:#fff; color:#124c50; box-shadow:0 8px 22px rgba(20, 75, 79, .07); }
+    .biometric-login-status { margin-bottom:0; color:#587080; font-size:12px; font-weight:500; text-align:center; }
+    @media (prefers-reduced-motion: reduce) { .face-login-viewfinder.is-live .face-login-scanline { animation:none; top:48%; } }
   </style>
 </head>
 <body class="login-page">
@@ -66,7 +86,12 @@
         <div class="face-login">
           <button id="faceLoginStart" class="btn" type="button">Đăng nhập bằng khuôn mặt</button>
           <div id="faceLoginPanel" hidden>
-            <video id="faceLoginCamera" autoplay muted playsinline></video>
+            <div class="face-login-viewfinder" id="faceLoginViewfinder">
+              <video id="faceLoginCamera" autoplay muted playsinline></video>
+              <div class="face-login-target" aria-hidden="true"></div>
+              <div class="face-login-scanline" aria-hidden="true"></div>
+            </div>
+            <p class="face-login-hint">Đặt khuôn mặt vào khung oval và nhìn thẳng vào camera.</p>
             <div id="faceLoginStatus" class="face-login-status" role="status"></div>
             <button id="faceLoginVerify" class="btn login-btn" type="button" disabled>Xác minh</button>
           </div>
@@ -75,7 +100,7 @@
         
       </div>
       <div class="tab-content" id="phone">
-        <form method="POST" action="login.php">
+        <form id="phoneLoginForm" method="POST" action="login.php">
           <input type="hidden" name="login_type" value="phone">
           <label id="error-message-phone" class="error-message" style="display:none; color:red; margin-bottom:10px;"></label>
           <label for="phone">Số điện thoại <span>*</span></label>
@@ -87,6 +112,11 @@
           </div>
           <button class="btn login-btn" type="submit">Đăng nhập</button>
         </form>
+      </div>
+      <div class="biometric-login" id="biometricLoginPanel" hidden>
+        <button id="biometricLoginButton" class="btn" type="button">Bật đăng nhập bằng vân tay</button>
+        <button id="biometricLoginRemove" class="biometric-login-remove" type="button" hidden>Tắt đăng nhập bằng vân tay</button>
+        <p id="biometricLoginStatus" class="biometric-login-status" role="status"></p>
       </div>
     </div>
   </main>
@@ -130,6 +160,11 @@
     const loginCard = document.querySelector('.login-card');
     const faceLoginPanel = document.getElementById('faceLoginPanel');
     const faceLoginCamera = document.getElementById('faceLoginCamera');
+    const faceLoginViewfinder = document.getElementById('faceLoginViewfinder');
+    const biometricLoginPanel = document.getElementById('biometricLoginPanel');
+    const biometricLoginButton = document.getElementById('biometricLoginButton');
+    const biometricLoginRemove = document.getElementById('biometricLoginRemove');
+    const biometricLoginStatus = document.getElementById('biometricLoginStatus');
 
     function stopFaceLogin() {
       if (faceLoginState && faceLoginState.stream) {
@@ -137,6 +172,7 @@
         faceLoginState.stream = null;
       }
       if (faceLoginCamera) faceLoginCamera.srcObject = null;
+      faceLoginViewfinder?.classList.remove('is-live');
       if (faceLoginPanel) faceLoginPanel.hidden = true;
       if (loginCard) loginCard.classList.remove('face-login-active');
     }
@@ -200,6 +236,10 @@
       try {
         loginCard.classList.add('face-login-active');
         faceLoginPanel.hidden = false;
+        if (!window.isSecureContext || typeof navigator.mediaDevices?.getUserMedia !== 'function') {
+          faceLoginMessage('Đăng nhập bằng khuôn mặt cần HTTPS. Hãy mở hệ thống bằng địa chỉ HTTPS.', true);
+          return;
+        }
         faceLoginMessage('Đang tải mô hình nhận diện...');
         await Promise.all([
           faceapi.nets.tinyFaceDetector.loadFromUri(faceLoginModels),
@@ -208,11 +248,12 @@
         ]);
         faceLoginState.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
         faceLoginCamera.srcObject = faceLoginState.stream;
+        faceLoginViewfinder.classList.add('is-live');
         faceLoginState.ready = true;
         document.getElementById('faceLoginVerify').disabled = false;
         faceLoginMessage('Đang tự động quét khuôn mặt...');
         setTimeout(verifyFaceLogin, 500);
-      } catch (error) { faceLoginMessage(error.message || 'Không thể mở camera.', true); }
+      } catch (error) { faceLoginViewfinder.classList.remove('is-live'); faceLoginMessage(error.message || 'Không thể mở camera.', true); }
     }
     async function verifyFaceLogin() {
       try {
@@ -244,8 +285,80 @@
     }
     document.getElementById('faceLoginStart').addEventListener('click', startFaceLogin);
     document.getElementById('faceLoginVerify').addEventListener('click', verifyFaceLogin);
+
+    function setBiometricStatus(message, error = false) {
+      biometricLoginStatus.textContent = message;
+      biometricLoginStatus.style.color = error ? '#c92a2a' : '#587080';
+    }
+
+    function submitBiometricCredentials(credentials) {
+      const form = credentials.loginType === 'phone' ? document.getElementById('phoneLoginForm') : document.getElementById('accountLoginForm');
+      const identifier = form.querySelector(credentials.loginType === 'phone' ? '[name="phone"]' : '[name="username"]');
+      identifier.value = credentials.identifier;
+      form.querySelector('[name="password"]').value = credentials.password;
+      form.submit();
+    }
+
+    function updateBiometricButton() {
+      if (!window.NativeBiometrics || !window.NativeBiometrics.isFingerprintAvailable()) return;
+      biometricLoginPanel.hidden = false;
+      const hasCredentials = window.NativeBiometrics.hasSavedCredentials();
+      biometricLoginButton.textContent = hasCredentials ? 'Đăng nhập bằng vân tay' : 'Bật đăng nhập bằng vân tay';
+      biometricLoginButton.dataset.mode = hasCredentials ? 'login' : 'enable';
+      biometricLoginRemove.hidden = !hasCredentials;
+    }
+
+    window.onNativeBiometricResult = function (result) {
+      if (result.action === 'enabled') {
+        const credentials = JSON.parse(result.payload);
+        setBiometricStatus('Đã bật đăng nhập bằng vân tay trên thiết bị này.');
+        updateBiometricButton();
+        submitBiometricCredentials(credentials);
+      } else if (result.action === 'login') {
+        submitBiometricCredentials(JSON.parse(result.payload));
+      } else if (result.action === 'cancelled') {
+        setBiometricStatus('Đã hủy xác thực vân tay.');
+      } else if (result.action === 'missing') {
+        setBiometricStatus('Chưa có thông tin đăng nhập bằng vân tay. Hãy bật lại tính năng.', true);
+        updateBiometricButton();
+      } else if (result.action === 'unavailable') {
+        setBiometricStatus('Thiết bị chưa cài đặt vân tay.');
+      } else if (result.action === 'invalidated') {
+        setBiometricStatus('Vân tay đã thay đổi. Hãy bật lại đăng nhập bằng vân tay.', true);
+        updateBiometricButton();
+      } else if (result.action === 'error') {
+        setBiometricStatus(result.message || 'Không thể xác thực bằng vân tay.', true);
+      }
+    };
+
+    biometricLoginButton.addEventListener('click', function () {
+      if (!window.NativeBiometrics) return;
+      if (this.dataset.mode === 'login') {
+        window.NativeBiometrics.authenticateSavedCredentials();
+        return;
+      }
+
+      const activeForm = document.querySelector('.tab-content.active form');
+      const loginType = activeForm.querySelector('[name="login_type"]').value;
+      const identifier = activeForm.querySelector(loginType === 'phone' ? '[name="phone"]' : '[name="username"]').value.trim();
+      const password = activeForm.querySelector('[name="password"]').value;
+      if (!identifier || !password) {
+        setBiometricStatus('Nhập tài khoản và mật khẩu trước khi bật đăng nhập bằng vân tay.', true);
+        return;
+      }
+      window.NativeBiometrics.enableFingerprintLogin(JSON.stringify({ loginType, identifier, password }));
+    });
+
+    biometricLoginRemove.addEventListener('click', function () {
+      if (!window.NativeBiometrics || !window.NativeBiometrics.hasSavedCredentials()) return;
+      window.NativeBiometrics.clearSavedCredentials();
+      updateBiometricButton();
+      setBiometricStatus('Đã tắt đăng nhập bằng vân tay trên thiết bị này.');
+    });
+
+    updateBiometricButton();
     window.addEventListener('beforeunload', stopFaceLogin);
   </script>
-  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n.js?v=20261001-9"></script>
 </body>
 </html>

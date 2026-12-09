@@ -74,6 +74,9 @@
   async function startCamera() {
     try {
       faceStart.disabled = true;
+      if (!window.isSecureContext || typeof navigator.mediaDevices?.getUserMedia !== 'function') {
+        throw new Error('Đăng ký khuôn mặt cần HTTPS. Hãy mở hệ thống bằng địa chỉ HTTPS.');
+      }
       message('Đang tải mô hình nhận diện...');
       if (!modelsReady) {
         await Promise.all([

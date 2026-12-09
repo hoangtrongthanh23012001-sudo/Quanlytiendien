@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Quản lý tiền điện</string>
+    <string name="biometric_enable_title">Bật đăng nhập bằng vân tay</string>
+    <string name="biometric_enable_subtitle">Xác nhận vân tay để mã hóa thông tin đăng nhập trên thiết bị này</string>
+    <string name="biometric_login_title">Đăng nhập bằng vân tay</string>
+    <string name="biometric_login_subtitle">Xác thực để mở thông tin đăng nhập đã mã hóa</string>
+    <string name="biometric_cancel">Hủy</string>
+    <string name="biometric_unavailable">Không thể sử dụng vân tay trên thiết bị này.</string>
+    <string name="biometric_credentials_missing">Chưa có thông tin đăng nhập bằng vân tay. Hãy bật lại tính năng.</string>
+    <string name="biometric_auth_failed">Xác thực vân tay thất bại.</string>
+    <string name="biometric_credentials_invalidated">Vân tay trên thiết bị đã thay đổi. Hãy bật lại đăng nhập bằng vân tay.</string>
+</resources>

@@ -1,0 +1,700 @@
+html.native-mobile-app,
+html.native-mobile-app body {
+    min-height: 100%;
+    background: #f4f7fa;
+}
+
+html.native-mobile-app body {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    font-family: "DM Sans", "Roboto", sans-serif;
+    color: #172b4d;
+}
+
+html.native-mobile-app .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    background: rgba(255, 255, 255, .98);
+    box-shadow: 0 1px 0 #e6edf2;
+    backdrop-filter: blur(12px);
+}
+
+html.native-mobile-app .header-top-inner {
+    min-height: 60px;
+    gap: 8px;
+    padding: 6px 14px;
+}
+
+html.native-mobile-app .brand-left {
+    min-width: 0;
+    gap: 8px;
+}
+
+html.native-mobile-app .brand-left img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+html.native-mobile-app .brand-text {
+    min-width: 0;
+}
+
+html.native-mobile-app .brand-title {
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html.native-mobile-app .brand-sub {
+    overflow: hidden;
+    margin-top: 2px;
+    font-size: 9px;
+    line-height: 1.25;
+    letter-spacing: .04em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+html.native-mobile-app .header-top-right {
+    width: auto;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+html.native-mobile-app .header-top-right .search,
+html.native-mobile-app .header-top-right .language-selector,
+html.native-mobile-app .header-top-right .language-dropdown,
+html.native-mobile-app .header-top-right .lang-switcher {
+    display: none !important;
+}
+
+html.native-mobile-app .language-switcher {
+    flex: 0 0 auto;
+    margin-left: 0;
+}
+
+html.native-mobile-app .language-switcher__button {
+    display: inline-flex;
+    justify-content: center;
+    gap: 5px;
+    min-width: 68px;
+    min-height: 38px;
+    padding: 0 8px;
+    border-radius: 9px;
+}
+
+html.native-mobile-app .language-switcher__button [data-language-label] {
+    display: none;
+}
+
+html.native-mobile-app .language-switcher__globe,
+html.native-mobile-app .language-switcher__chevron {
+    display: none;
+}
+
+html.native-mobile-app .language-switcher__button::before {
+    content: "🇻🇳 VN";
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+html.native-mobile-app[lang="en"] .language-switcher__button::before {
+    content: "🇬🇧 ENG";
+}
+
+html.native-mobile-app .logout-btn,
+html.native-mobile-app .header-top-right > .btn {
+    min-height: 38px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+html.native-mobile-app .admin-page .admin-layout {
+    width: 100%;
+    max-width: none;
+    padding: 0 12px 24px;
+}
+
+html.native-mobile-app .admin-page .admin-sidebar {
+    top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0 -12px 10px;
+    padding: 7px 12px 6px;
+    border: 0;
+    border-bottom: 1px solid #e4ebf0;
+    border-radius: 0;
+    background: rgba(255, 255, 255, .98);
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page .admin-title {
+    margin: 0 2px 3px;
+    font-size: 12px;
+    color: #718096;
+}
+
+html.native-mobile-app .admin-page .admin-nav-scroll {
+    display: flex;
+    gap: 3px;
+    margin: 0 -4px;
+    padding: 0 4px 2px;
+}
+
+html.native-mobile-app .admin-page .admin-group-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    gap: 7px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #38516a;
+    font-family: "DM Sans", "Roboto", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+html.native-mobile-app .admin-page .admin-group {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+html.native-mobile-app .admin-page .admin-group-toggle:hover,
+html.native-mobile-app .admin-page .admin-group-toggle:focus-visible,
+html.native-mobile-app .admin-page .admin-group.is-open .admin-group-toggle {
+    border-color: #d6ebe7;
+    background: #e9f5f3;
+    color: #0f766e;
+    outline: none;
+}
+
+html.native-mobile-app .admin-page .admin-nav-chevron {
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+html.native-mobile-app .admin-page .admin-group.is-open .admin-nav-chevron {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+html.native-mobile-app .admin-page .admin-group-toggle:hover,
+html.native-mobile-app .admin-page .admin-group-toggle:focus-visible,
+html.native-mobile-app .admin-page .admin-group.is-open .admin-group-toggle {
+    border-color: transparent;
+    background: #e9f5f3;
+    color: #0f766e;
+}
+
+html.native-mobile-app .admin-page .admin-group-menu {
+    position: fixed !important;
+    right: auto;
+    bottom: auto;
+    z-index: 2147483000 !important;
+    width: min(280px, calc(100vw - 28px));
+    max-height: min(52vh, 360px);
+    margin: 0;
+    padding: 5px;
+    border: 1px solid #d8e2ea !important;
+    border-radius: 10px;
+    background: #fff !important;
+    background-color: #fff !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    mix-blend-mode: normal;
+    box-shadow: 0 10px 28px rgba(23, 43, 77, .2);
+    animation: none !important;
+}
+
+html.native-mobile-app .admin-page .admin-group-menu a {
+    min-height: 44px;
+    padding: 12px;
+    background-color: #fff;
+    font-size: 14px;
+}
+
+html.native-mobile-app .leaflet-control-layers {
+    max-width: min(168px, calc(100vw - 96px));
+    border: 1px solid #dbe5ef;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(23, 43, 77, .12);
+    font-size: 11px;
+}
+
+html.native-mobile-app .leaflet-control-layers-expanded {
+    padding: 6px 8px;
+}
+
+html.native-mobile-app .leaflet-control-layers-list {
+    margin-bottom: 0;
+}
+
+html.native-mobile-app .leaflet-control-layers-base label,
+html.native-mobile-app .leaflet-control-layers-overlays label {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 2px 0;
+    padding: 5px 2px;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+html.native-mobile-app .leaflet-control-layers-selector {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 1px 0 0;
+}
+
+html.native-mobile-app .admin-page .admin-content {
+    padding: 10px 2px 22px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page .admin-panel,
+html.native-mobile-app .admin-page #customerListSection .panel-block {
+    margin: 10px 0;
+    padding: 10px 2px;
+    border: 0;
+    border-top: 1px solid #e5edf2;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page .admin-panel .panel-block {
+    margin: 0;
+    padding: 12px 2px;
+    border: 0;
+    border-bottom: 1px solid #e5edf2;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page .admin-panel .panel-block h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+html.native-mobile-app .admin-page .admin-hero {
+    padding: 8px 2px 12px;
+    border: 0;
+}
+
+html.native-mobile-app .admin-page .admin-hero h1 {
+    font-size: 24px;
+}
+
+html.native-mobile-app .admin-page .admin-hero p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+html.native-mobile-app .admin-page .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    margin: 2px 0 16px;
+}
+
+html.native-mobile-app .admin-page .stat-card {
+    min-width: 0;
+    min-height: 78px;
+    padding: 11px 2px;
+    border: 0;
+    border-bottom: 1px solid #e2eaf0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page .stat-card::after {
+    display: none;
+}
+
+html.native-mobile-app .admin-page .stat-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page .stat-card h3 {
+    font-size: 12px;
+}
+
+html.native-mobile-app .admin-page .stat-card .stat-value {
+    margin-top: 7px;
+    font-size: 20px;
+}
+
+html.native-mobile-app .admin-page .forms-area,
+html.native-mobile-app .admin-page #adminPanel,
+html.native-mobile-app .admin-page #customerListSection,
+html.native-mobile-app .admin-page .analytics-panel {
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page #formsArea > .form-card,
+html.native-mobile-app .admin-page .analytics-panel > .form-card {
+    padding: 14px 2px;
+    border: 0;
+    border-top: 1px solid #e2eaf0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page .form-card h3 {
+    margin: 0 0 5px;
+    font-size: 19px;
+}
+
+html.native-mobile-app .admin-page .form-card > p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+html.native-mobile-app .admin-page .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+html.native-mobile-app .admin-page .form-card input[type="text"],
+html.native-mobile-app .admin-page .form-card input[type="email"],
+html.native-mobile-app .admin-page .form-card input[type="password"],
+html.native-mobile-app .admin-page .form-card input[type="date"],
+html.native-mobile-app .admin-page .form-card input[type="number"],
+html.native-mobile-app .admin-page .form-card select,
+html.native-mobile-app .admin-page .form-card textarea,
+html.native-mobile-app .admin-page .form-card input.form-control {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d3dee7;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+html.native-mobile-app .admin-page .map-card,
+html.native-mobile-app .admin-page .chart-card,
+html.native-mobile-app .admin-page .analysis-panel,
+html.native-mobile-app .admin-page .ai-summary-card,
+html.native-mobile-app .admin-page .household-map-main {
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page .household-map-layout,
+html.native-mobile-app .admin-page .household-map-main {
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+html.native-mobile-app .admin-page .household-map-container,
+html.native-mobile-app .admin-page .leaflet-container {
+    min-height: 360px;
+    border-radius: 8px;
+}
+
+html.native-mobile-app .admin-page #customerListSection {
+    margin-top: 10px;
+}
+
+html.native-mobile-app .admin-page #customerListSection .panel-block {
+    margin: 0;
+    padding: 8px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.native-mobile-app .admin-page #customerListSection .panel-block h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+html.native-mobile-app .admin-page #customerListSection .panel-block > p {
+    margin: 0 0 8px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+html.native-mobile-app .admin-page #customerListSection .table-responsive {
+    overflow: visible;
+    margin-top: 4px;
+}
+
+html.native-mobile-app .admin-page #customerTable {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+}
+
+html.native-mobile-app .admin-page #customerTable thead {
+    display: none;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody {
+    display: block;
+    width: 100%;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    column-gap: 10px;
+    row-gap: 3px;
+    align-items: center;
+    padding: 10px 2px;
+    border-bottom: 1px solid #e7edf2;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    color: #0f766e;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    color: #172b4d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody td:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    color: #64748b;
+    font-size: 12px;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+    color: #526579;
+    font-size: 12px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody td:nth-child(4)::before {
+    content: "SĐT ";
+    color: #8998a8;
+}
+
+html.native-mobile-app .admin-page #customerTable tbody td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2;
+    color: #0f766e;
+    font-size: 11px;
+    text-align: right;
+}
+
+html.native-mobile-app .admin-page #customerTablePagination {
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px;
+    margin-top: 9px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #e7edf2;
+}
+
+html.native-mobile-app .admin-page #customerTablePagination span {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 !important;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: center;
+}
+
+html.native-mobile-app .admin-page #customerTablePagination .btn {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+html.native-mobile-app .customer-page-shell .header-top-inner,
+html.native-mobile-app .login-page .header-top-inner {
+    min-height: 58px;
+    padding: 6px 14px;
+}
+
+html.native-mobile-app .customer-page-shell .header-top-right .search,
+html.native-mobile-app .login-page .header-top-right .search {
+    display: none !important;
+}
+
+html.native-mobile-app .customer-page-shell .customer-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 6px 12px 8px;
+    border-top: 1px solid #edf2f5;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+html.native-mobile-app .customer-page-shell .customer-nav::-webkit-scrollbar {
+    display: none;
+}
+
+html.native-mobile-app .customer-page-shell .customer-nav-item {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 8px 11px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+html.native-mobile-app .customer-page-shell .customer-page,
+html.native-mobile-app .customer-page {
+    padding: 16px 14px 24px;
+}
+
+html.native-mobile-app .customer-page-shell .page-intro h1,
+html.native-mobile-app .customer-page .page-intro h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+}
+
+html.native-mobile-app .customer-page-shell .page-intro p,
+html.native-mobile-app .customer-page .page-intro p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+html.native-mobile-app .customer-page-shell .action-cards,
+html.native-mobile-app .customer-page .action-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 12px;
+}
+
+html.native-mobile-app .customer-page-shell .action-cards .card,
+html.native-mobile-app .customer-page-shell .customer-summary,
+html.native-mobile-app .customer-page .action-cards .card,
+html.native-mobile-app .customer-page .customer-summary {
+    border: 0;
+    border-top: 1px solid #e2eaf0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.native-mobile-app .customer-page-shell .action-cards .card,
+html.native-mobile-app .customer-page .action-cards .card {
+    min-height: 0;
+    padding: 14px 2px;
+}
+
+html.native-mobile-app .customer-page-shell .action-cards .card::before,
+html.native-mobile-app .customer-page .action-cards .card::before,
+html.native-mobile-app .customer-page-shell .customer-summary {
+    box-shadow: none;
+}
+
+html.native-mobile-app .customer-page-shell .action-cards .card p,
+html.native-mobile-app .customer-page .action-cards .card p {
+    min-height: 0;
+    margin: 4px 0 8px;
+}
+
+html.native-mobile-app .login-page .site-footer,
+html.native-mobile-app .customer-page-shell .site-footer,
+html.native-mobile-app .customer-page .site-footer {
+    padding: 12px 14px;
+}
+
+html.native-mobile-app .login-page .footer-grid,
+html.native-mobile-app .customer-page-shell .footer-grid {
+    display: none;
+}
+
+@media (max-width: 420px) {
+    html.native-mobile-app .admin-page .admin-layout {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    html.native-mobile-app .admin-page .admin-sidebar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        margin-right: -10px;
+        margin-left: -10px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    html.native-mobile-app .admin-page .admin-nav-scroll {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+    }
+
+    html.native-mobile-app .admin-page .admin-content {
+        padding-right: 0;
+        padding-left: 0;
+    }
+}

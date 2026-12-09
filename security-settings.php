@@ -143,6 +143,7 @@ $homeUrl = $userRole === 'admin' ? 'admin.html' : 'customer.php';
       });
     });
   </script>
+  <script src="assets/js/i18n.js?v=20261001-9"></script>
   <script src="assets/js/security-settings.js"></script>
 </body>
 </html>

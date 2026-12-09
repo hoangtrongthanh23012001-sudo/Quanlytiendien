@@ -16,6 +16,119 @@
     --muted: #666;
 }
 
+/* Mobile application shell */
+.pwa-install-button {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10000;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 18px;
+    background: #173f8b;
+    color: #fff;
+    font: 700 14px/1 "DM Sans", Arial, sans-serif;
+    box-shadow: 0 12px 28px rgba(23, 63, 139, .28);
+}
+
+.pwa-install-button[hidden] {
+    display: none;
+}
+
+.mobile-offline-page {
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: linear-gradient(145deg, #eef4fb, #f9fbfd);
+}
+
+.mobile-offline-card {
+    width: min(100%, 420px);
+    padding: 32px 24px;
+    border: 1px solid #dbe5ef;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(23, 63, 139, .1);
+}
+
+.mobile-offline-card img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+
+.mobile-eyebrow {
+    margin: 20px 0 8px;
+    color: #d97706;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.mobile-offline-card h1 {
+    margin: 0 0 12px;
+    color: #173f8b;
+    font-size: 28px;
+}
+
+.mobile-offline-card p:not(.mobile-eyebrow) {
+    margin: 0 0 22px;
+    color: #526579;
+    line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+    .site-header .header-top-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .brand-text {
+        min-width: 0;
+    }
+
+    .brand-title,
+    .brand-sub {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .customer-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px 16px 4px;
+        scrollbar-width: none;
+    }
+
+    .customer-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .customer-nav-item {
+        flex: 0 0 auto;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: 10px 12px;
+    }
+
+    .btn,
+    button,
+    input,
+    select {
+        min-height: 44px;
+    }
+
+    .pwa-install-button {
+        bottom: max(16px, env(safe-area-inset-bottom));
+    }
+}
+
 * {
     box-sizing: border-box;
 }
@@ -293,6 +406,12 @@ svg {
 .language-switcher {
     position: relative;
     z-index: 20;
+}
+
+.language-switcher--floating {
+    position: fixed;
+    top: 16px;
+    right: 16px;
 }
 
 .language-switcher__button {
@@ -2398,5 +2517,272 @@ svg {
 
     .modal-actions button {
         width: 100%;
+    }
+}
+
+/* Admin navigation: compact horizontal categories with anchored popovers. */
+.admin-page .admin-sticky-shell {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.admin-page .admin-layout {
+    display: block;
+    max-width: 1480px;
+    padding: 18px 24px 48px;
+}
+
+.admin-page .admin-nav-container {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.admin-page .admin-sidebar {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: visible;
+    margin-bottom: 18px;
+    padding: 9px 12px;
+    border: 1px solid var(--admin-line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 8px 22px rgba(36, 63, 89, .08);
+}
+
+.admin-page .admin-title {
+    flex: 0 0 auto;
+    margin: 0 4px 0 2px;
+    font-size: 16px;
+}
+
+.admin-page .admin-nav-scroll {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-page .admin-nav-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.admin-page .admin-group {
+    position: static;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.admin-page .admin-group-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #40566d;
+    font: 600 13px/1.2 "DM Sans", Arial, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.admin-page .admin-group-toggle:hover,
+.admin-page .admin-group-toggle:focus-visible,
+.admin-page .admin-group.is-open .admin-group-toggle {
+    border-color: #d6ebe7;
+    background: #eaf6f4;
+    color: var(--admin-teal);
+    outline: none;
+}
+
+.admin-page .admin-nav-chevron {
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .16s ease;
+}
+
+.admin-page .admin-group.is-open .admin-nav-chevron {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+.admin-page .admin-group-menu {
+    position: fixed;
+    z-index: 1200;
+    width: min(290px, calc(100vw - 24px));
+    max-height: min(65vh, 480px);
+    overflow-y: auto;
+    padding: 7px;
+    border: 1px solid var(--admin-line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 14px 34px rgba(23, 43, 77, .18);
+    overscroll-behavior: contain;
+    animation: admin-menu-in .12s ease-out;
+}
+
+.admin-page .admin-group-menu[hidden] {
+    display: none !important;
+}
+
+.admin-page .admin-group-menu ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-page .admin-group-menu li {
+    margin: 0;
+}
+
+.admin-page .admin-group-menu a {
+    display: block;
+    min-height: 42px;
+    padding: 11px 12px;
+    border-radius: 7px;
+    color: #40566d;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background .14s ease, color .14s ease;
+}
+
+.admin-page .admin-group-menu a:hover,
+.admin-page .admin-group-menu a:focus-visible {
+    background: #eaf6f4;
+    color: var(--admin-teal);
+    outline: none;
+}
+
+.admin-page .admin-content {
+    min-width: 0;
+}
+
+@keyframes admin-menu-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+    .admin-page .form-card {
+        padding: 16px 14px;
+        margin-bottom: 16px;
+    }
+
+    .admin-page .revenue-filter-actions {
+        flex-wrap: wrap;
+        align-items: flex-start !important;
+    }
+
+    .admin-page .revenue-filter-actions > div:last-child {
+        width: 100%;
+        margin-left: 0 !important;
+        flex-wrap: wrap;
+    }
+
+    .admin-page .revenue-filter-actions > div:last-child .btn {
+        flex: 1 1 120px;
+    }
+
+    .admin-page .form-card p {
+        margin-bottom: 12px;
+        line-height: 1.5;
+    }
+
+    .admin-page .form-row {
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .admin-page .form-group {
+        gap: 7px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .admin-page .form-card label {
+        margin-bottom: 6px;
+    }
+
+    .admin-page .form-actions {
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .admin-page .admin-nav-container {
+        padding: 0 12px;
+    }
+
+    .admin-page .admin-layout {
+        padding: 12px 12px 28px;
+    }
+
+    .admin-page .admin-sidebar {
+        position: static;
+        display: block;
+        margin: 0 -12px 12px;
+        padding: 8px 12px 7px;
+        border-right: 0;
+        border-left: 0;
+        border-radius: 0;
+    }
+
+    .admin-page .admin-title {
+        margin: 0 2px 6px;
+        font-size: 14px;
+    }
+
+    .admin-page .admin-nav-scroll {
+        gap: 4px;
+        margin: 0 -4px;
+        padding: 0 4px 2px;
+        scroll-snap-type: x proximity;
+    }
+
+    .admin-page .admin-group {
+        scroll-snap-align: start;
+    }
+
+    .admin-page .admin-group-toggle {
+        min-height: 42px;
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .admin-page .admin-group-menu {
+        width: min(300px, calc(100vw - 24px));
+        max-height: min(58vh, 420px);
+    }
+
+    .admin-page .admin-content {
+        padding: 18px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-page .admin-group-menu {
+        animation: none;
     }
 }

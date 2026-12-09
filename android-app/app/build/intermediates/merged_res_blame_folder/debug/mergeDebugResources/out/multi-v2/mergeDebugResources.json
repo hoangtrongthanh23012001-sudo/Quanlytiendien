@@ -1,0 +1,67 @@
+{
+    "logs": [
+        {
+            "outputFile": "vn.trongthanh.quanlytiendien.app-debug-4:/values_values.arsc.flat",
+            "map": [
+                {
+                    "source": "C:\\xampp\\htdocs\\quanlytiendien\\android-app\\app\\src\\main\\res\\values\\styles.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "8",
+                        "endColumns": "12",
+                        "endOffsets": "452"
+                    },
+                    "to": {
+                        "startLines": "12",
+                        "startColumns": "4",
+                        "startOffsets": "955",
+                        "endLines": "18",
+                        "endColumns": "12",
+                        "endOffsets": "1352"
+                    }
+                },
+                {
+                    "source": "C:\\xampp\\htdocs\\quanlytiendien\\android-app\\app\\src\\main\\res\\values\\strings.xml",
+                    "from": {
+                        "startLines": "2,10,7,11,9,4,3,6,5,8",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,745,478,822,622,188,110,380,307,527",
+                        "endColumns": "54,76,48,132,122,118,77,97,72,94",
+                        "endOffsets": "105,817,522,950,740,302,183,473,375,617"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,110,187,236,369,492,611,689,787,860",
+                        "endColumns": "54,76,48,132,122,118,77,97,72,94",
+                        "endOffsets": "105,182,231,364,487,606,684,782,855,950"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "vn.trongthanh.quanlytiendien.app-debug-4:/values-en_values-en.arsc.flat",
+            "map": [
+                {
+                    "source": "C:\\xampp\\htdocs\\quanlytiendien\\android-app\\app\\src\\main\\res\\values-en\\strings.xml",
+                    "from": {
+                        "startLines": "2,10,7,11,9,4,3,6,5,8",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,734,483,819,628,190,112,386,311,535",
+                        "endColumns": "56,84,51,127,105,120,77,96,74,92",
+                        "endOffsets": "107,814,530,942,729,306,185,478,381,623"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,112,197,249,377,483,604,682,779,854",
+                        "endColumns": "56,84,51,127,105,120,77,96,74,92",
+                        "endOffsets": "107,192,244,372,478,599,677,774,849,942"
+                    }
+                }
+            ]
+        }
+    ]
+}

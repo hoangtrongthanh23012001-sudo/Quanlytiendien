@@ -43,7 +43,7 @@ if ($invoice) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Khách hàng - Quản lý tiền điện</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-2">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#173f8b">
   <script src="assets/js/pwa.js" defer></script>
@@ -321,7 +321,7 @@ if ($invoice) {
       appendCustomerMessage('Xin chào! Tôi là trợ lý ảo của bạn. Bạn có thể hỏi về hóa đơn, mức tiêu thụ, thanh toán, dự đoán tiền điện hoặc blockchain không khớp.');
     });
   </script>
-  <script src="assets/js/i18n.js?v=20261001-9"></script>
+  <script src="assets/js/i18n.js?v=20261223-2"></script>
   <script src="assets/js/security-settings.js"></script>
 </body>
 </html>

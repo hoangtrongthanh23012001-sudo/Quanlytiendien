@@ -525,10 +525,13 @@
 
     const button = document.querySelector('.language-switcher__button');
     if (button) {
-      const label = language === 'en' ? 'English' : 'Tiếng Việt';
+      const isEnglish = language === 'en';
+      const label = isEnglish ? 'EN' : 'VI';
       const labelElement = button.querySelector('[data-language-label]');
+      const flagElement = button.querySelector('[data-language-flag]');
       if (labelElement.textContent !== label) labelElement.textContent = label;
-      button.setAttribute('aria-label', language === 'en' ? 'Choose language' : 'Chọn ngôn ngữ');
+      flagElement.src = isEnglish ? 'assets/img/flag-uk.svg' : 'assets/img/flag-vn.svg';
+      button.setAttribute('aria-label', isEnglish ? 'Choose language: English' : 'Chọn ngôn ngữ: Tiếng Việt');
     }
   }
 
@@ -539,7 +542,7 @@
     const wrapper = document.createElement('div');
     wrapper.className = 'language-switcher';
     if (host === document.body) wrapper.classList.add('language-switcher--floating');
-    wrapper.innerHTML = '<button class="language-switcher__button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ"><span class="language-switcher__globe" aria-hidden="true">◎</span><span data-language-label>Tiếng Việt</span><span class="language-switcher__chevron" aria-hidden="true">⌄</span></button><div class="language-switcher__menu" role="menu"><button type="button" role="menuitem" data-language="vi"><span>VI</span> Tiếng Việt</button><button type="button" role="menuitem" data-language="en"><span>EN</span> English</button></div>';
+    wrapper.innerHTML = '<button class="language-switcher__button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ: Tiếng Việt"><img class="language-switcher__flag" data-language-flag src="assets/img/flag-vn.svg" width="20" height="14" alt="" aria-hidden="true"><span data-language-label>VI</span><span class="language-switcher__chevron" aria-hidden="true">⌄</span></button><div class="language-switcher__menu" role="menu"><button type="button" role="menuitem" data-language="vi"><img class="language-switcher__flag" src="assets/img/flag-vn.svg" width="20" height="14" alt="" aria-hidden="true"><span class="language-switcher__code">VI</span> Tiếng Việt</button><button type="button" role="menuitem" data-language="en"><img class="language-switcher__flag" src="assets/img/flag-uk.svg" width="20" height="14" alt="" aria-hidden="true"><span class="language-switcher__code">EN</span> English</button></div>';
     host.appendChild(wrapper);
 
     const button = wrapper.querySelector('.language-switcher__button');

@@ -437,15 +437,13 @@ svg {
     background: #fff;
 }
 
-.language-switcher__globe {
-    display: inline-grid;
-    place-items: center;
+.language-switcher__flag {
+    display: block;
     width: 20px;
-    height: 20px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    font-size: 16px;
-    line-height: 1;
+    height: 14px;
+    flex: 0 0 auto;
+    object-fit: cover;
+    border-radius: 2px;
 }
 
 .language-switcher__chevron {
@@ -496,7 +494,8 @@ svg {
     color: var(--blue);
 }
 
-.language-switcher__menu button span {
+.language-switcher__menu button .language-switcher__code {
+    min-width: 20px;
     color: #718096;
     font-size: 11px;
     font-weight: 800;

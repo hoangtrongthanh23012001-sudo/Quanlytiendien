@@ -1,8 +1,10 @@
 const CACHE_NAME = 'quan-ly-tien-dien-v1';
 const STATIC_ASSETS = [
   './offline.html',
-  './assets/css/style.css',
-  './assets/js/i18n.js?v=20261001-9',
+  './assets/css/style.css?v=20261223-2',
+  './assets/js/i18n.js?v=20261223-2',
+  './assets/img/flag-vn.svg',
+  './assets/img/flag-uk.svg',
   './assets/img/Logo-EVN-V-1.webp',
   './assets/js/pwa.js'
 ];

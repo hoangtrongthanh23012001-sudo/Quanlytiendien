@@ -13,7 +13,7 @@ $homeUrl = $userRole === 'admin' ? 'admin.html' : 'customer.php';
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cài đặt bảo mật - Quản lý tiền điện</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-2">
   <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <style>
     .security-page { max-width:1000px; margin:42px auto 72px; }
@@ -143,7 +143,7 @@ $homeUrl = $userRole === 'admin' ? 'admin.html' : 'customer.php';
       });
     });
   </script>
-  <script src="assets/js/i18n.js?v=20261001-9"></script>
+  <script src="assets/js/i18n.js?v=20261223-2"></script>
   <script src="assets/js/security-settings.js"></script>
 </body>
 </html>

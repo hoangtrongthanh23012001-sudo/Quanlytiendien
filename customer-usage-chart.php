@@ -92,7 +92,7 @@ $yearsJson = json_encode(array_values($years));
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Biểu đồ sử dụng điện</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-2">
   <script src="assets/js/chart.umd.min.js"></script>
   <style>
     body { background: #f3f7ff; }
@@ -610,6 +610,6 @@ $yearsJson = json_encode(array_values($years));
       updateYear(initialYear);
     });
   </script>
-  <script src="assets/js/i18n.js?v=20261001-9"></script>
+  <script src="assets/js/i18n.js?v=20261223-2"></script>
 </body>
 </html>

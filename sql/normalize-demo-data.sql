@@ -1,5 +1,3 @@
-USE `qltiendien`;
-
 -- Chuẩn hóa dữ liệu cũ để login và customer guard dùng cùng role.
 UPDATE `taikhoan`
 SET `quyen` = 'khachhang'

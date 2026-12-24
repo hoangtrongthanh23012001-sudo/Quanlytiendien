@@ -1,0 +1,12 @@
+<resources>
+    <color name="native_background">#F3F7FB</color>
+    <color name="native_ink">#12304A</color>
+    <color name="native_muted">#61758A</color>
+    <color name="native_blue">#173F8B</color>
+    <color name="native_teal">#087F75</color>
+    <color name="native_orange">#FF6B00</color>
+    <color name="native_border">#DCE7F0</color>
+    <color name="native_field">#FBFDFF</color>
+    <color name="native_success">#087F5B</color>
+    <color name="native_error">#C92A2A</color>
+</resources>

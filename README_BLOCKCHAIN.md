@@ -42,7 +42,7 @@
 ## Triển khai trên XAMPP
 
 1. Đặt thư mục vào `htdocs/QLtiendien`.
-2. Tạo database bằng `sql/schema.sql`.
+2. Tạo/chọn database, rồi import `sql/schema.sql`. Đây là schema nền có xóa các bảng hiện có, chỉ dùng cho cài mới hoặc reset demo.
 3. Đảm bảo `config.php` trỏ tới database đúng.
 4. Tạo khóa blockchain:
    - `openssl genrsa -out blockchain_private.pem 2048`

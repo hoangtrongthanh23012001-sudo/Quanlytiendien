@@ -1,9 +1,17 @@
 -- Schema for Electricity Management with Blockchain Batch Integrity
 
-CREATE DATABASE IF NOT EXISTS `railway` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `railway`;
-
-DROP TABLE IF EXISTS `view_hoadon_thanhtoan`;
+-- Destructive baseline for a fresh/demo database. Select the target database first.
+SET @drop_view_sql = IF(
+    (SELECT TABLE_TYPE
+     FROM information_schema.TABLES
+     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'view_hoadon_thanhtoan'
+     LIMIT 1) = 'VIEW',
+    'DROP VIEW `view_hoadon_thanhtoan`',
+    'DROP TABLE IF EXISTS `view_hoadon_thanhtoan`'
+);
+PREPARE drop_view_stmt FROM @drop_view_sql;
+EXECUTE drop_view_stmt;
+DEALLOCATE PREPARE drop_view_stmt;
 DROP TABLE IF EXISTS `thongketiendien`;
 DROP TABLE IF EXISTS `thanhtoan`;
 DROP TABLE IF EXISTS `hoadon`;
@@ -30,8 +38,8 @@ CREATE TABLE IF NOT EXISTS `taikhoan` (
     `email` varchar(100) NOT NULL,
     `sodienthoai` varchar(15) NOT NULL,
     `matkhau` varchar(255) NOT NULL,
-    `quyen` enum('admin','khachhang') DEFAULT 'khachhang',
-    `trangthai` enum('hoatdong','khoa') DEFAULT 'hoatdong',
+    `quyen` enum('admin','khachhang') NOT NULL DEFAULT 'khachhang',
+    `trangthai` enum('hoatdong','khoa') NOT NULL DEFAULT 'hoatdong',
     `diachi` text DEFAULT NULL,
     `ngaytao` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `face_descriptor` text DEFAULT NULL,
@@ -57,6 +65,8 @@ CREATE TABLE IF NOT EXISTS `chisodien` (
     `maKH` varchar(15) NOT NULL,
     `chisocu` int(11) NOT NULL,
     `chisomoi` int(11) NOT NULL,
+    `hash_record` char(64) NOT NULL DEFAULT '',
+    `batch_index` int(11) NOT NULL DEFAULT 0,
     `dntieuthu` int(11) GENERATED ALWAYS AS (`chisomoi` - `chisocu`) STORED,
     `thang` int(11) NOT NULL,
     `nam` int(11) NOT NULL,
@@ -314,7 +324,7 @@ CREATE TRIGGER `trg_thongke_tiendien` AFTER INSERT ON `chisodien` FOR EACH ROW B
 END$$
 DELIMITER ;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_hoadon_thanhtoan` AS
+CREATE OR REPLACE VIEW `view_hoadon_thanhtoan` AS
 SELECT
     h.maHD AS maHD,
     h.maKH AS maKH,

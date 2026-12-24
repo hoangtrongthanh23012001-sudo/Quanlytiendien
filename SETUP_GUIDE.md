@@ -24,21 +24,21 @@
 
 ```
 1. Mở trình duyệt, vào: http://localhost/phpmyadmin
-2. Click "Import" ở thanh menu trên
-3. Chọn file: `sql/schema.sql` từ thư mục `C:\xampp\htdocs\quanlytiendien`
-4. Scroll xuống, click nút "Import" (màu xanh)
-5. Chờ thông báo "Import thành công"
+2. Tạo database `qltiendien` nếu chưa có, rồi chọn database đó.
+3. Click "Import" ở thanh menu trên.
+4. Chọn file: `sql/schema.sql` từ thư mục `C:\xampp\htdocs\quanlytiendien`.
+5. Scroll xuống, click nút "Import" (màu xanh) và chờ thông báo thành công.
 ```
 
 #### ✅ Kiểm tra:
 - Trong sidebar bên trái, nên thấy database "qltiendien"
-- Click vào, nên thấy 6 bảng: taikhoan, giadien, chisodien, hoadon, thanhtoan, thongketiendien
+- Click vào, nên thấy các bảng và view như `taikhoan`, `giadien`, `chisodien`, `blockchain_batch`, `hoadon`, `thanhtoan`, `thongketiendien`, `don_vi_hanh_chinh`, `blockchain_chisodien`, `view_hoadon_thanhtoan`.
 
 ---
 
 ### **Step 3: Tạo Dữ Liệu Mẫu**
 
-Vào phpMyAdmin, chọn database `qltiendien`, tab "SQL", rồi import file `sql/normalize-demo-data.sql`.
+Vào phpMyAdmin, chọn database `qltiendien`, tab "SQL", rồi chạy file `sql/normalize-demo-data.sql`.
 File này chuẩn hóa role cũ và tạo tài khoản demo:
 
 ```sql

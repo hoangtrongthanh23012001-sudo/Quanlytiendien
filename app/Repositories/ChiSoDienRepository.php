@@ -63,14 +63,14 @@ class ChiSoDienRepository
         $recordHashes = [];
         if ($this->columnExists('hash_record')) {
             $connection = $this->database->getConnection();
-            $stmt = $connection->prepare('SELECT hash_record FROM chisodien WHERE thang = ? AND nam = ? ORDER BY maCSD ASC');
+            $stmt = $connection->prepare('SELECT maKH, chisocu, chisomoi, thang, nam, ngaynhap, hash_record FROM chisodien WHERE thang = ? AND nam = ? ORDER BY maCSD ASC');
             $stmt->bind_param('ii', $month, $year);
             $stmt->execute();
             $result = $stmt->get_result();
             while ($row = $result->fetch_assoc()) {
-                if (isset($row['hash_record'])) {
-                    $recordHashes[] = $row['hash_record'];
-                }
+                $recordHashes[] = !empty($row['hash_record'])
+                    ? $row['hash_record']
+                    : $this->hashService->hashRecord($row);
             }
             $stmt->close();
             return $recordHashes;

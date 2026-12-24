@@ -19,7 +19,7 @@
 ```
 1. Copy `.env.example` thành `.env`
 2. Đảm bảo MySQL/XAMPP đang chạy
-3. Import `sql/schema.sql` vào database `qltiendien`
+3. Chọn database `qltiendien` rồi import `sql/schema.sql`. Đây là schema nền để cài mới/reset demo và sẽ xóa các bảng hiện có trong database đã chọn.
 4. Chạy `docker compose up -d --build`
 ```
 
@@ -33,13 +33,14 @@ http://localhost:8081
 
 1. Đẩy mã nguồn lên GitHub và tạo một Railway service từ repository đó. Railway sẽ tự dùng `Dockerfile` và `railway.toml`.
 2. Tạo thêm MySQL service trên Railway. Trong service ứng dụng, liên kết các biến `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, `MYSQLPASSWORD` (hoặc tạo các biến `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` tương ứng).
-3. Import [sql/schema.sql](sql/schema.sql) vào MySQL Railway bằng MySQL client hoặc công cụ quản trị database. File schema chỉ tạo cấu trúc; dữ liệu hiện có cần được import riêng.
-4. Tạo Volume Railway và mount tại `/var/www/html/storage` nếu cần giữ khóa blockchain, log hoặc file upload sau mỗi lần deploy.
-5. Deploy lại service và kiểm tra `https://<domain-cua-ban>/health.php`. Railway sẽ dùng endpoint này làm healthcheck.
+3. Trong MySQL query tool, chọn database ứng dụng sử dụng và xác nhận bằng `SELECT DATABASE();`. `DB_NAME` ghi đè `MYSQLDATABASE`; nếu không cần đổi database mặc định thì bỏ `DB_NAME`.
+4. Chỉ khi cài mới/reset demo, import [sql/schema.sql](sql/schema.sql), sau đó có thể import `sql/normalize-demo-data.sql` để tạo hai tài khoản demo. Schema sẽ xóa các bảng hiện có trong database đã chọn; không chạy lại mỗi lần deploy và không trộn với dump cũ `quanlytiendien.sql`.
+5. Tạo Volume Railway và mount tại `/var/www/html/storage` nếu cần giữ khóa blockchain, log hoặc file upload sau mỗi lần deploy.
+6. Deploy lại service và kiểm tra `https://<domain-cua-ban>/health.php`. Railway sẽ dùng endpoint này làm healthcheck.
 
 Không đặt mật khẩu database, khóa blockchain hoặc `FACE_DESCRIPTOR_KEY` trong Git. Hãy thêm chúng bằng Variables/Secrets của Railway. Railway tự cấp `PORT`; container đã được cấu hình để Apache lắng nghe đúng cổng đó.
 
-Tài khoản trong database hiện có vẫn được sử dụng. File `sql/normalize-demo-data.sql` chỉ là tùy chọn để chuẩn hóa role cũ hoặc tạo dữ liệu demo.
+Các thay đổi schema sau này cần migration mới; không chỉnh sửa schema nền để dùng như migration cập nhật database đang chạy.
 
 ### Bước 3: Tạo khóa blockchain cho chữ ký số
 ```bash

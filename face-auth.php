@@ -48,7 +48,7 @@ $key = hash('sha256', $keyMaterial, true);
 
 $columnCheck = $conn->query("SHOW COLUMNS FROM taikhoan LIKE 'face_descriptor'");
 if (!$columnCheck || $columnCheck->num_rows === 0) {
-    faceResponse(['success' => false, 'error' => 'Chưa cài đặt cấu trúc đăng nhập khuôn mặt. Hãy chạy sql/face_auth_migration.sql trong database qltiendien.'], 503);
+    faceResponse(['success' => false, 'error' => 'Chưa cài đặt cấu trúc đăng nhập khuôn mặt. Hãy chạy sql/face_auth_migration.sql trong database mà ứng dụng đang kết nối.'], 503);
 }
 
 function encryptFaceDescriptor($value, $key) {

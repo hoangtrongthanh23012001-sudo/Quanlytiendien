@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="native_background">#F3F7FB</color>
+    <color name="native_blue">#173F8B</color>
+    <color name="native_border">#DCE7F0</color>
+    <color name="native_error">#C92A2A</color>
+    <color name="native_field">#FBFDFF</color>
+    <color name="native_ink">#12304A</color>
+    <color name="native_muted">#61758A</color>
+    <color name="native_orange">#FF6B00</color>
+    <color name="native_success">#087F5B</color>
+    <color name="native_teal">#087F75</color>
+    <string name="app_name">Quản lý tiền điện</string>
+    <string name="biometric_auth_failed">Xác thực vân tay thất bại.</string>
+    <string name="biometric_cancel">Hủy</string>
+    <string name="biometric_credentials_invalidated">Vân tay trên thiết bị đã thay đổi. Hãy bật lại đăng nhập bằng vân tay.</string>
+    <string name="biometric_credentials_missing">Chưa có thông tin đăng nhập bằng vân tay. Hãy bật lại tính năng.</string>
+    <string name="biometric_enable_subtitle">Xác nhận vân tay để mã hóa thông tin đăng nhập trên thiết bị này</string>
+    <string name="biometric_enable_title">Bật đăng nhập bằng vân tay</string>
+    <string name="biometric_login_subtitle">Xác thực để mở thông tin đăng nhập đã mã hóa</string>
+    <string name="biometric_login_title">Đăng nhập bằng vân tay</string>
+    <string name="biometric_unavailable">Không thể sử dụng vân tay trên thiết bị này.</string>
+    <style name="Theme.QuanLyTienDien" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#173F8B</item>
+        <item name="android:navigationBarColor">#F5F8FC</item>
+        <item name="android:statusBarColor">#173F8B</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

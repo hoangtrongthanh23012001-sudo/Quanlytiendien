@@ -1,4 +1,3 @@
-USE `qltiendien`;
 SET NAMES utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `don_vi_hanh_chinh` (

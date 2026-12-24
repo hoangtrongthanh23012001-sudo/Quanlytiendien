@@ -40,6 +40,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'login') {
     mobile_json(['success' => true, 'customer' => $_SESSION['user']]);
 }
 
+if ($action === 'session') {
+    if (!isset($_SESSION['user'])) {
+        mobile_json(['success' => false, 'error' => 'Phiên đăng nhập đã hết hạn.'], 401);
+    }
+    mobile_json(['success' => true, 'customer' => $_SESSION['user']]);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'logout') {
+    $_SESSION = [];
+    if (ini_get('session.use_cookies')) {
+        $cookie = session_get_cookie_params();
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $cookie['path'],
+            $cookie['domain'],
+            $cookie['secure'],
+            $cookie['httponly']
+        );
+    }
+    session_destroy();
+    mobile_json(['success' => true]);
+}
+
 if ($action === 'invoice') {
     if (!isset($_SESSION['user'])) {
         mobile_json(['success' => false, 'error' => 'Phiên đăng nhập đã hết hạn.'], 401);

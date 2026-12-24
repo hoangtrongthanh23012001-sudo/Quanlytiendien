@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vn.trongthanh.quanlytiendien.InvoicePeriodTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-09T17:35:34.971Z" hostname="TRONG-THANH" time="0.012">
+  <properties/>
+  <testcase name="rejectsMonthOutsideCalendarRange" classname="vn.trongthanh.quanlytiendien.InvoicePeriodTest" time="0.004"/>
+  <testcase name="rejectsMonthBeforeCalendarRange" classname="vn.trongthanh.quanlytiendien.InvoicePeriodTest" time="0.0"/>
+  <testcase name="rejectsYearAfterSupportedRange" classname="vn.trongthanh.quanlytiendien.InvoicePeriodTest" time="0.0"/>
+  <testcase name="rejectsYearOutsideSupportedRange" classname="vn.trongthanh.quanlytiendien.InvoicePeriodTest" time="0.0"/>
+  <testcase name="formatsInvoicePeriodForApiAndDisplay" classname="vn.trongthanh.quanlytiendien.InvoicePeriodTest" time="0.0"/>
+  <testcase name="acceptsFirstAndLastAllowedMonthsAndYears" classname="vn.trongthanh.quanlytiendien.InvoicePeriodTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

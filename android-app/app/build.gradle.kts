@@ -24,3 +24,7 @@ android {
         buildConfigField("String", "WEBSITE_URL", "\"${configuredWebsiteUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
     }
 }
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+}

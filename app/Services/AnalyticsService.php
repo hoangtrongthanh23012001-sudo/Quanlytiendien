@@ -23,7 +23,7 @@ class AnalyticsService
         if ($month && $year) {
             $query = "
                 SELECT 
-                    DATE_FORMAT(h.ngaylapdon, '%Y-%m') as period,
+                    DATE_FORMAT(h.ngaytao, '%Y-%m') as period,
                     COUNT(DISTINCT h.maHD) as total_invoices,
                     COUNT(DISTINCT c.maKH) as total_customers,
                     SUM(h.tongtien) as total_revenue,
@@ -31,15 +31,15 @@ class AnalyticsService
                     SUM(c.chisomoi - c.chisocu) as total_kwh
                 FROM hoadon h
                 LEFT JOIN chisodien c ON h.maCSD = c.maCSD
-                WHERE MONTH(h.ngaylapdon) = ? AND YEAR(h.ngaylapdon) = ?
-                GROUP BY DATE_FORMAT(h.ngaylapdon, '%Y-%m')
+                WHERE MONTH(h.ngaytao) = ? AND YEAR(h.ngaytao) = ?
+                GROUP BY DATE_FORMAT(h.ngaytao, '%Y-%m')
             ";
             $stmt = $conn->prepare($query);
             $stmt->bind_param('ii', $month, $year);
         } else {
             $query = "
                 SELECT 
-                    DATE_FORMAT(h.ngaylapdon, '%Y-%m') as period,
+                    DATE_FORMAT(h.ngaytao, '%Y-%m') as period,
                     COUNT(DISTINCT h.maHD) as total_invoices,
                     COUNT(DISTINCT c.maKH) as total_customers,
                     SUM(h.tongtien) as total_revenue,
@@ -47,8 +47,8 @@ class AnalyticsService
                     SUM(c.chisomoi - c.chisocu) as total_kwh
                 FROM hoadon h
                 LEFT JOIN chisodien c ON h.maCSD = c.maCSD
-                WHERE h.ngaylapdon >= DATE_SUB(NOW(), INTERVAL 12 MONTH)
-                GROUP BY DATE_FORMAT(h.ngaylapdon, '%Y-%m')
+                WHERE h.ngaytao >= DATE_SUB(NOW(), INTERVAL 12 MONTH)
+                GROUP BY DATE_FORMAT(h.ngaytao, '%Y-%m')
                 ORDER BY period DESC
             ";
             $stmt = $conn->prepare($query);
@@ -228,11 +228,11 @@ class AnalyticsService
         $stats['total_meters'] = intval($result->fetch_assoc()['cnt']);
         
         // Total invoices (current month)
-        $result = $conn->query("SELECT COUNT(*) as cnt FROM hoadon WHERE MONTH(ngaylapdon) = MONTH(NOW()) AND YEAR(ngaylapdon) = YEAR(NOW())");
+        $result = $conn->query("SELECT COUNT(*) as cnt FROM hoadon WHERE MONTH(ngaytao) = MONTH(NOW()) AND YEAR(ngaytao) = YEAR(NOW())");
         $stats['invoices_this_month'] = intval($result->fetch_assoc()['cnt']);
         
         // Total revenue (current year)
-        $result = $conn->query("SELECT COALESCE(SUM(tongtien), 0) as total FROM hoadon WHERE YEAR(ngaylapdon) = YEAR(NOW())");
+        $result = $conn->query("SELECT COALESCE(SUM(tongtien), 0) as total FROM hoadon WHERE YEAR(ngaytao) = YEAR(NOW())");
         $stats['revenue_this_year'] = floatval($result->fetch_assoc()['total']);
         
         // Average consumption

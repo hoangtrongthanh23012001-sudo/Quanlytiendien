@@ -43,6 +43,7 @@ public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 4101;
     private static final int CAMERA_PERMISSION_REQUEST = 4102;
     private static final String WEBSITE_URL = websiteUrl();
+    static final String EXTRA_DESTINATION = "website_destination";
 
     private WebView webView;
     private ProgressBar progressBar;
@@ -65,9 +66,14 @@ public class MainActivity extends Activity {
         if (!configuredUrl.isEmpty()) {
             return configuredUrl.endsWith("/") ? configuredUrl : configuredUrl + "/";
         }
+
         return isEmulator()
             ? "http://10.0.2.2/quanlytiendien/"
             : "http://192.168.1.102/quanlytiendien/";
+    }
+
+    static String getWebsiteUrl() {
+        return WEBSITE_URL;
     }
 
     @Override
@@ -94,10 +100,17 @@ public class MainActivity extends Activity {
         biometricCredentialStore = new BiometricCredentialStore(this);
         configureWebView();
         if (savedInstanceState == null) {
-            webView.loadUrl(WEBSITE_URL);
+            webView.loadUrl(getInitialWebsiteUrl());
         } else {
             webView.restoreState(savedInstanceState);
         }
+    }
+
+    private String getInitialWebsiteUrl() {
+        String destination = getIntent().getStringExtra(EXTRA_DESTINATION);
+        if ("admin".equals(destination)) return WEBSITE_URL + "admin.html";
+        if ("customer".equals(destination)) return WEBSITE_URL + "customer.php";
+        return WEBSITE_URL;
     }
 
     private void configureWebView() {

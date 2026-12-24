@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "vn.trongthanh.quanlytiendien.app-mergeDebugResources-2:/values/values.xml",
+            "outputFile": "C:\\Users\\Admin\\.gradle\\daemon\\9.3.0\\vn.trongthanh.quanlytiendien.app-mergeDebugResources-2:\\values\\values.xml",
             "map": [
                 {
                     "source": "C:\\xampp\\htdocs\\quanlytiendien\\android-app\\app\\src\\main\\res\\values\\styles.xml",
@@ -37,6 +37,59 @@
                         "startOffsets": "55,110,187,236,369,492,611,689,787,860",
                         "endColumns": "54,76,48,132,122,118,77,97,72,94",
                         "endOffsets": "105,182,231,364,487,606,684,782,855,950"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "vn.trongthanh.quanlytiendien.app-mergeDebugResources-2:/values/values.xml",
+            "map": [
+                {
+                    "source": "C:\\xampp\\htdocs\\quanlytiendien\\android-app\\app\\src\\main\\res\\values\\styles.xml",
+                    "from": {
+                        "startLines": "-1",
+                        "startColumns": "-1",
+                        "startOffsets": "-1"
+                    },
+                    "to": {
+                        "startLines": "22",
+                        "startColumns": "4",
+                        "startOffsets": "1430",
+                        "endLines": "28",
+                        "endColumns": "12",
+                        "endOffsets": "1827"
+                    }
+                },
+                {
+                    "source": "C:\\xampp\\htdocs\\quanlytiendien\\android-app\\app\\src\\main\\res\\values\\strings.xml",
+                    "from": {
+                        "startLines": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startColumns": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1",
+                        "startOffsets": "-1,-1,-1,-1,-1,-1,-1,-1,-1,-1"
+                    },
+                    "to": {
+                        "startLines": "12,13,14,15,16,17,18,19,20,21",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "530,585,662,711,844,967,1086,1164,1262,1335",
+                        "endColumns": "54,76,48,132,122,118,77,97,72,94",
+                        "endOffsets": "580,657,706,839,962,1081,1159,1257,1330,1425"
+                    }
+                },
+                {
+                    "source": "C:\\xampp\\htdocs\\quanlytiendien\\android-app\\app\\src\\main\\res\\values\\native_colors.xml",
+                    "from": {
+                        "startLines": "1,4,7,10,8,2,3,6,9,5",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "17,164,307,454,356,70,116,258,404,211",
+                        "endColumns": "51,45,47,46,46,44,46,47,48,45",
+                        "endOffsets": "64,205,350,496,398,110,158,301,448,252"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,107,153,201,248,295,340,387,435,484",
+                        "endColumns": "51,45,47,46,46,44,46,47,48,45",
+                        "endOffsets": "102,148,196,243,290,335,382,430,479,525"
                     }
                 }
             ]

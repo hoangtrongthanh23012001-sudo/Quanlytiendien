@@ -28,11 +28,13 @@
         android:label="Quản lý tiền điện"
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@drawable/evn_logo"
-        android:testOnly="true"
         android:theme="@style/Theme.QuanLyTienDien"
         android:usesCleartextTraffic="false" >
         <activity
             android:name="vn.trongthanh.quanlytiendien.MainActivity"
+            android:exported="false" />
+        <activity
+            android:name="vn.trongthanh.quanlytiendien.NativeHomeActivity"
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

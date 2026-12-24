@@ -1,7 +1,5 @@
--- Chay mot lan tren database qltiendien dang su dung.
+-- Chay mot lan sau khi chon dung database cua ung dung.
 -- Ma KH: PD + 2 so thanh pho + 5 so xa/phuong + 6 so thu tu.
-USE `qltiendien`;
-
 SET FOREIGN_KEY_CHECKS = 0;
 
 ALTER TABLE `chisodien` DROP FOREIGN KEY `chisodien_ibfk_1`;
